@@ -19,6 +19,11 @@
               </ul>
           </div>
       </div>
+      <% if flash[:error] %>
+        <div class="alert alert-error">
+          <%= flash[:error] %>
+        </div>
+      <% end %>
       <div class="row">
           <div class="span3">
               <ul class="nav nav-list">

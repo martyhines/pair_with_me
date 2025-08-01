@@ -11,7 +11,7 @@
         </a>
       </span></h4>
       <p style="height:81px">
-        <%= auto_link(tweet[:text]) %>
+        <%= auto_link(h(tweet[:text])) %>
       </p>
       <a target="_blank" href="http://twitter.com/<%= tweet[:user][:screen_name] %>/status/<%= tweet[:id] %>">
         <button type='button' class='btn btn-primary pull-right'>Pair With Me</button>
@@ -24,7 +24,12 @@
 </script>
 <% end %>
 <% else %>
-  <div class="well muted" style="width:50%; margin:0 auto">No results for <%= @search %>.<br> Maybe try one of the other choices on the left, or another search.</div>
+  <div class="well muted" style="width:50%; margin:0 auto">
+    <% if flash[:error] %>
+      <div class="alert alert-error"><%= flash[:error] %></div>
+    <% end %>
+    No results for <%= @search %>.<br> Maybe try one of the other choices on the left, or another search.
+  </div>
 <% end %>
 
 <script>
